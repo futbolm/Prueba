@@ -1,0 +1,156 @@
+.flexContenedorTitletreding{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.flexArrows2{
+    display: flex; 
+    gap: 10px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.flexArrows2 .arrows2{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--grisMarco);
+}
+
+.flexTrending{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    margin: 50px 0px;
+}
+
+.trending{
+    width: 300px;
+    height: 100%;
+    border: 2px solid var(--grisMarco);
+    cursor: pointer;
+    padding: 20px 0px;
+    position: relative;
+}
+
+/*CONTENEDOR DE LA IMG*/
+.contenedorImgTrending {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+
+.contenedorImgTrending img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.contenedorImgTrending .img-hover {
+  opacity: 0;
+}
+
+/* 🔥 El cambio ocurre al pasar el mouse sobre todo el trending */
+.trending:hover .contenedorImgTrending .img-hover {
+  opacity: 1;
+}
+
+.trending:hover .contenedorImgTrending .img-mostrada {
+  opacity: 0;
+}
+/*FIN DE LA IMAGEN Y EL HOVER*/
+
+.ContenedorInfoTrending{
+    padding: 10px 20px ;
+    
+}
+
+.ContenedorInfoTrending h3{
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+
+.flexStarValor{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0px;
+}
+
+.flexStarValor .flexStart{
+    color: var(--orange);
+}
+
+.ContenedorInfoTrending .precioTrending p{
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.btnTrading{
+    margin: 10px 0px;
+}
+.btnTrading a button{
+    padding: 15px 30px;
+    background-color:  var(--grisClaro);
+    color: black;
+    border-radius: 5px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all ease .3s;
+}
+.btnTrading a button:hover{
+    background-color: var(--orange);
+}
+
+
+.flexIconosTrending{
+    display: none;
+}
+
+
+.trending:hover .flexIconosTrending {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0px 10px;
+    padding-top:20px ;  
+}
+
+.flexIconosTrending .iconosTredin{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--grisClaro) ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all ease .3s;
+
+}
+
+
+.iconosTredin:hover{
+    background-color: var(--orange);
+}

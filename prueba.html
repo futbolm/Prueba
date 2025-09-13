@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop By Departments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --grisMarco: #ccc;
+      --colorActivo: #000; /* Negro para activo */
+    }
+
+    .w100 {
+      width: 100%;
+    }
+
+    .FlexTitleShopBy {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flexSubtitlesShopBy {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .flexSubtitlesShopBy a {
+      text-decoration: none;
+      color: #666;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .flexSubtitlesShopBy a.activeTab {
+      color: var(--colorActivo);
+      font-weight: 700;
+    }
+
+    .flexSubtitlesShopBy a.activeTab::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--colorActivo);
+    }
+
+    .flexArrowShopBy {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+    }
+
+    .flexContenedorShopDepartments {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .flexContenedorShopBy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      max-width: 850px;
+    }
+
+    .contenedorImgOfferts {
+      width: 400px;
+    }
+    .contenedorImgOfferts img {
+      width: 100%;
+    }
+
+    .ShopBy {
+      width: 250px;
+      border: 2px solid var(--grisMarco);
+    }
+    .contenedorImgShopBy img {
+      width: 100%;
+    }
+
+    .contenedorInfoShopBy {
+      padding: 0px 15px;
+    }
+
+    .shopByBtn button {
+      background: black;
+      color: white;
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  
+  <section>
+    <div class="w100">
+      <div class="FlexTitleShopBy">
+        <h2>Shop By Departments</h2>
+        <div class="flexSubtitlesShopBy">
+          <a href="#"><p>Featured</p></a>
+          <a href="#"><p>Latest</p></a>
+          <a href="#"><p>Selling</p></a>
+          <div class="flexArrowShopBy">
+            <div class="arrowsShopby" id="ArrowPrevShopby"><i class="fa-solid fa-arrow-left"></i></div>
+            <div class="arrowsShopBy" id="arrowNextShopby"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flexContenedorShopDepartments">
+        <!-- Banner -->
+        <div class="contenedorImgOfferts" id="contenedorImgOfferts">
+          <img src="" alt="">
+        </div>
+
+        <!-- Productos -->
+        <div class="flexContenedorShopBy" id="contenedorProductos"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Datos por categoría
+    const dataShopBy = {
+      featured: {
+        banner: "//demo-toolpart.myshopify.com/cdn/shop/files/tab-banner-01.jpg?v=1711081839",
+        productos: [
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Featured 1", precio: "$10.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Featured 2", precio: "$15.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Featured 3", precio: "$20.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Featured 4", precio: "$25.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Featured 5", precio: "$30.00" },
+        ]
+      },
+      latest: {
+        banner: "//demo-toolpart.myshopify.com/cdn/shop/files/tab-banner-02.jpg?v=1711081839",
+        productos: [
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Latest 1", precio: "$35.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Latest 2", precio: "$40.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Latest 3", precio: "$45.00" },
+        ]
+      },
+      selling: {
+        banner: "//demo-toolpart.myshopify.com/cdn/shop/files/tab-banner-03.jpg?v=1711081839",
+        productos: [
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Selling 1", precio: "$50.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Selling 2", precio: "$60.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Selling 3", precio: "$70.00" },
+          { img: "//demo-toolpart.myshopify.com/cdn/shop/files/22.jpg?v=1711023350&width=533", nombre: "Selling 4", precio: "$80.00" },
+        ]
+      }
+    };
+
+    // Contenedores
+    const contenedorImg = document.getElementById("contenedorImgOfferts").querySelector("img");
+    const contenedorProductos = document.getElementById("contenedorProductos");
+
+    // Carrusel
+    let shopByActual = 0;
+    let shopByMostrar = 4;
+    let shopBys = [];
+
+    function ActualizarElementoShopby(){
+      if(window.innerWidth <= 768){
+        shopByMostrar = 1;
+      } else {
+        shopByMostrar = 4;
+      }
+      mostrarShopBy();
+    }
+
+    function mostrarShopBy(){
+      shopBys.forEach((shopby, index) => {
+        if(index >= shopByActual && index < shopByActual + shopByMostrar){
+          shopby.style.display = "block";
+        } else {
+          shopby.style.display = "none";
+        }
+      });
+    }
+
+    function avanzarShopBy(){
+      if(shopByActual < shopBys.length - shopByMostrar){
+        shopByActual++;
+        mostrarShopBy();
+      }
+    }
+
+    function retrocederShopBys(){
+      if(shopByActual > 0){
+        shopByActual--;
+        mostrarShopBy();
+      }
+    }
+
+    document.getElementById("arrowNextShopby").addEventListener("click", avanzarShopBy);
+    document.getElementById("ArrowPrevShopby").addEventListener("click", retrocederShopBys);
+    window.addEventListener("resize", ActualizarElementoShopby);
+
+    // Cambiar categoría
+    function cambiarCategoria(categoria, tab){
+      const data = dataShopBy[categoria];
+
+      // Banner
+      contenedorImg.src = data.banner;
+
+      // Productos
+      contenedorProductos.innerHTML = "";
+      data.productos.forEach(p => {
+        contenedorProductos.innerHTML += `
+          <div class="ShopBy">
+            <div class="contenedorImgShopBy">
+              <img src="${p.img}" alt="">
+            </div>
+            <div class="contenedorInfoShopBy">
+              <h3>${p.nombre}</h3>
+              <div class="flexStarShopby">
+                <div class="startShopBy">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="shopPuntuacion">(0)</div>
+              </div>
+              <div class="ShopByPrecio">${p.precio}</div>
+              <div class="shopByBtn"><a href="#"><button>Add to cart</button></a></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Reiniciar carrusel
+      shopBys = document.querySelectorAll(".ShopBy");
+      shopByActual = 0;
+      ActualizarElementoShopby();
+
+      // Resaltar pestaña activa
+      document.querySelectorAll(".flexSubtitlesShopBy a").forEach(a => a.classList.remove("activeTab"));
+      tab.classList.add("activeTab");
+    }
+
+    // Eventos pestañas
+    const tabs = document.querySelectorAll(".flexSubtitlesShopBy a");
+    tabs[0].addEventListener("click", e => { e.preventDefault(); cambiarCategoria("featured", tabs[0]); });
+    tabs[1].addEventListener("click", e => { e.preventDefault(); cambiarCategoria("latest", tabs[1]); });
+    tabs[2].addEventListener("click", e => { e.preventDefault(); cambiarCategoria("selling", tabs[2]); });
+
+    // Inicializar en Featured
+    cambiarCategoria("featured", tabs[0]);
+  </script>
+</body>
+</html>

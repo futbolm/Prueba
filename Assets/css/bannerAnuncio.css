@@ -1,0 +1,44 @@
+.flexBannerAnuncios{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 20px 0px;
+    flex-wrap: wrap;
+}
+.banner{
+    
+    width: 400px;
+    border-radius: 5px;
+    position: relative;
+}
+.banner img{
+    width: 100%;
+    border-radius: 5px;
+}
+
+.infoBannerAnuncio{
+    position: absolute;
+    top: 0;
+    padding: 40px 30px;
+}
+
+.infoBannerAnuncio .titleBannerAnuncio{
+    width: 70%;
+    line-height: 1.2;
+    padding-bottom: 10px;
+    font-size: 20px;
+}
+
+.infoBannerAnuncio .precioBannerAnuncio{
+    font-size: 25px;
+}
+
+@media (max-width: 400px) {
+ .banner{
+    width: 100%;
+ }
+ .infoBannerAnuncio{
+    padding: 25px 30px;
+ }
+}

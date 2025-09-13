@@ -1,0 +1,71 @@
+footer{
+    background-color: rgb(226, 223, 223);
+    padding: 50px 0px;
+}
+.flexContenedorFooter{
+    display: flex;
+    justify-content: center;
+
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 60px 0px;
+}
+
+.footer{
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    
+}
+.footer:nth-child(1){
+    width: 300px;
+}
+
+
+.footer .toolpart{
+    font-size: 30px;
+    font-weight: 800;
+    
+}
+
+.footer .toolpartParrafo{
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.flexRedes{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.flexRedes .redes{
+    font-size: 30px;
+}
+
+.footer .subttitleFooter{
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.footer .contacto a{
+    color: black;
+}
+.footer .flexInformation{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.footer .flexInformation a{
+    color: black;
+}
+
+
+@media (max-width: 768px) {
+ .flexContenedorFooter{
+    flex-direction: column;
+    gap: 30px;
+    padding: 0 20px;
+ }
+}

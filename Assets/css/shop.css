@@ -1,0 +1,149 @@
+.separacionShop{
+  margin: 50px 0px;
+}
+.flexArrowShop{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    margin: 20px 0px;
+}
+
+.flexArrowShop .arrows3{
+  background-color: var(--grisClaro);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all ease .3s;
+}
+
+.flexArrowShop .arrows3:hover{
+  background-color: var(--orange); 
+}
+
+.flexContenedorShop{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    flex-wrap: wrap;
+    margin: 20px 0px;
+}
+
+.shop{
+    width: 300px;
+    border: 2px solid var(--grisMarco);
+    cursor: pointer;
+    position: relative;
+
+}
+
+.contenedorImgShop{
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.shop .contenedorImgShop img{
+    position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.contenedorImgShop .shopMostrar{
+opacity: 0;
+}
+
+
+
+.contenedorInfoShop{
+    padding: 10px 20px;
+}
+
+.shop:hover .contenedorImgShop .shopMostrar {
+  opacity: 1;
+}
+
+.shop:hover .contenedorImgShop .shopMostrarDefecto {
+  opacity: 0;
+}
+
+.contenedorInfoShop .texto{
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.contenedorflexStar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contenedorflexStar .start{
+  color: var(--orange);
+  padding: 10px 0px;
+}
+
+.contenedorInfoShop .precioShop{
+  font-size: 18px;
+  font-weight: 600;
+  padding-bottom: 10px;
+}
+
+.btnshop a button{
+  width: 100%;
+  border: none;
+  padding: 15px 0px;
+  margin: 10px 0px;
+  background-color: var(--grisClaro);
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all ease .3s;
+}
+
+.btnshop a button:hover{
+  background-color: var(--orange);
+}
+
+
+.FlexIconosShop{
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 20px 15px;
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  display: none;
+}
+
+.shop:hover .FlexIconosShop{
+  display: flex;
+} 
+
+.iconoShop{
+  background-color: var(--grisClaro);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all ease .3s;
+}
+
+.iconoShop:hover{
+  background-color: var(--orange);
+}

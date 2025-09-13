@@ -1,0 +1,32 @@
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li {
+  position: relative; /* necesario para que el submenu se posicione */
+  cursor: pointer;
+}
+
+/* Submenu oculto */
+nav ul li .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;  /* debajo del padre */
+  left: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  list-style: none;
+  min-width: 200px;
+  z-index: 999;
+}
+
+nav ul li .submenu li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+nav ul li .submenu li:hover {
+  background: #f6b400;
+}

@@ -1,0 +1,56 @@
+.separacionCard{
+    margin: 60px 0px;
+}
+.flexContenedorCards {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid beige;
+  padding: 15px 15px;
+  border-radius: 5px;
+
+  /* 🔑 Lo importante */
+  flex-wrap: nowrap;          /* todas en una sola fila */
+  overflow-x: auto;           /* activa el scroll horizontal */
+  scrollbar-width: thin;      /* (opcional) hace la barra más delgada en Firefox */
+    scroll-behavior: smooth;
+
+}
+
+.flexCards {
+  flex: 0 0 auto;             /* evita que se encojan y permite que hagan scroll */
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 380px;
+  padding: 0px 40px;
+  border-right: 1px solid black;
+}
+.flexCards{
+    cursor: pointer;
+}
+
+
+.flexCards:nth-child(5){
+    border-right: none;
+}
+
+.contenedorImgCards {
+  width: 50px;
+  height: 50px;
+}
+
+.contenedorImgCards img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease; /* transición suave */
+}
+.flexCards:hover .contenedorImgCards img {
+  transform: scale(1.1); /* aumenta un 10% */
+
+}
+
+.infocard p{
+    font-size: 14px;
+}
+

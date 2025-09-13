@@ -1,0 +1,218 @@
+.FlexTitleShopBy{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+}
+
+.flexSubtitlesShopBy{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    cursor: pointer;
+
+}
+.flexArrowShopBy{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.flexArrowShopBy .arrowsShopby{
+    width: 40px;
+    height: 40px;
+    background-color: var(--grisClaro);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all ease .3s;
+}
+
+.flexArrowShopBy .arrowsShopby:hover{
+    background-color: var(--orange);
+}
+
+
+.flexContenedorShopDepartments{
+    display: flex;
+    justify-content: center;
+   /* align-items: center;*/
+    gap: 30px;
+    margin: 50px 0px;
+}
+
+.flexContenedorShopBy{
+    display: flex;
+    align-items: center;
+   justify-content: center;
+    
+   
+}
+
+.contenedorImgOfferts{
+    width: 400px;
+    height: 447px;
+    border-radius: 5px;
+}
+.contenedorImgOfferts img{
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+}
+
+.ShopBy{
+    width: 250px;
+    border: 2px solid var(--grisMarco);
+
+    position: relative;
+    
+}
+.contenedorImgShopBy{
+    position: relative;
+  width: 100%;
+    height: 250px;
+  overflow: hidden;
+}
+
+.contenedorImgShopBy img{
+       position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease-in-out;
+}
+.contenedorImgShopBy .shopbyMostrar{
+    opacity: 0;
+}
+
+.ShopBy:hover .contenedorImgShopBy .shopbyMostrar{
+    opacity: 1;
+}
+
+.ShopBy:hover .contenedorImgShopBy .shopbyDefault{
+    opacity: 0;
+}
+
+/*.contenedorImgTrending {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+
+.contenedorImgTrending img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.contenedorImgTrending .img-hover {
+  opacity: 0;
+}
+
+🔥 El cambio ocurre al pasar el mouse sobre todo el trending 
+.trending:hover .contenedorImgTrending .img-hover {
+  opacity: 1;
+}
+
+.trending:hover .contenedorImgTrending .img-mostrada {
+  opacity: 0;
+}*/
+
+.contenedorInfoShopBy{
+    padding: 0px 15px;
+}
+
+.contenedorInfoShopBy h3{
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.flexStarShopby {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0px;
+}
+
+.flexStarShopby .startShopBy{
+    color: var(--orange);
+}
+.contenedorInfoShopBy .ShopByPrecio{
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+.shopByBtn{
+    margin: 15px 0px;
+}
+.shopByBtn a button{
+    padding: 15px 0px;
+    background-color: var(--grisClaro);
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all ease .3s;
+}
+.shopByBtn a button:hover{
+    background-color: var(--orange);
+}
+
+
+.FlexIconoShoby{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: none;
+}
+
+.FlexIconoShoby .iconoShoby{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--grisClaro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all ease .3s;
+}
+
+.FlexIconoShoby .iconoShoby:hover{
+    background-color: var(--orange);
+}
+
+.ShopBy:hover .FlexIconoShoby{
+    display: flex;
+}
+
+@media (max-width:768px ) {
+    .flexContenedorShopDepartments{
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .contenedorImgOfferts{
+        display: none;
+    }
+}
